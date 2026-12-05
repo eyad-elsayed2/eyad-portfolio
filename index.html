@@ -1,41 +1,126 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>إياد | مطور واجهات ويب وأدوات تفاعلية</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إياد | مطور واجهات ويب وأدوات تفاعلية</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="card">
-        <h1>إياد — بناء صفحات وأدوات ويب تفاعلية</h1>
-        <p>أساعد الأفراد والمشاريع الصغيرة والطلاب في بناء صفحات تعريفية بسيطة وسريعة وأدوات ويب تفاعلية.</p>
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="أقسام الصفحة">
+      <a href="#hero">البداية</a>
+      <a href="#services">الخدمات</a>
+      <a href="#work">الأعمال والأدوات</a>
+      <a href="#about">عني</a>
+      <a href="#playground">أدوات وتجارب</a>
+      <a href="#contact">تواصل معي</a>
+    </nav>
+  </header>
 
-        <h2>ماذا أقدم؟</h2>
-        <ul>
-            <li>صفحات تعريفية وهبوط متجاوبة (HTML, CSS, JavaScript)</li>
-            <li>أدوات ويب تفاعلية وعناصر واجهة حديثة</li>
-            <li>تنظيم واجهات وتنسيقها وتطويرها بوضوح</li>
-        </ul>
+  <main class="page-container">
+    <!-- القسم الأول: الترحيب -->
+    <section id="hero" class="section-block hero-section">
+      <h1 class="hero-title">
+        <span class="hero-welcome" lang="en" dir="ltr">Welcome to my portfolio</span>
+        <span class="hero-name">Eyad Elsayed</span>
+      </h1>
+      <p class="hero-subtitle">
+        أساعد الأفراد والمشاريع الصغيرة والطلاب في بناء صفحات تعريفية بسيطة وسريعة وأدوات ويب تفاعلية.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="wa-btn">اطلب خدمة الآن</a>
+        <a href="#work" class="secondary-btn">شاهد الأعمال</a>
+      </div>
+    </section>
 
-        <h2>عني</h2>
-        <p>طالب جامعي شغوف بالبرمجة وبناء الأدوات التفاعلية، أركز على الكتابة النظيفة، حل المشكلات، وفهم كيفية عمل الأنظمة من الداخل.</p>
+    <!-- القسم الثاني: ماذا أقدم؟ -->
+    <section id="services" class="section-block">
+      <h2>ماذا أقدم؟</h2>
+      <div class="cards-grid">
+        <article class="info-card">
+          <h3>صفحات تعريفية وهبوط متجاوبة</h3>
+          <p>بناء صفحات نظيفة وسريعة باستخدام HTML و CSS و JavaScript تناسب الموبايل والكمبيوتر.</p>
+        </article>
+        <article class="info-card">
+          <h3>أدوات ويب وعناصر واجهة تفاعلية</h3>
+          <p>إضافة أزرار، عدادات، نماذج بسيطة، وتأثيرات حركة تزيد من تفاعل الزائر وسهولة الاستخدام.</p>
+        </article>
+        <article class="info-card">
+          <h3>تنظيم وتطوير الواجهات</h3>
+          <p>إعادة ترتيب وتنسيق الصفحات القائمة وتوضيح بنيتها لتبدو أكثر احترافية ووضوحاً.</p>
+        </article>
+      </div>
+    </section>
 
-        <button type="button" id="contactBtn">تواصل معي لطلب خدمة</button>
-        <p id="contactInfo"></p>
+    <!-- القسم الثالث: الأدوات والأعمال السابقة -->
+    <section id="work" class="section-block">
+      <h2>الأدوات والأعمال السابقة</h2>
+      <div class="work-grid">
+        <div class="work-item">
+          <h3>آلة حاسبة تفاعلية (Python & Tkinter)</h3>
+          <p>تطبيق واجهة رسومية يدعم العمليات الحسابية والدوال المثلثية مع تنسيق مخصص ولمسات تفاعلية.</p>
+          <span class="work-tag">Python • Tkinter</span>
+        </div>
+        <div class="work-item">
+          <h3>صفحات وأدوات ويب (HTML, CSS, JS)</h3>
+          <p>صفحات تعريفية وأدوات ويب خفيفة ومتجاوبة تدعم التفاعل السريع وتبديل الوضع الفاتح والداكن.</p>
+          <span class="work-tag">HTML • CSS • JS</span>
+        </div>
+        <div class="work-item">
+          <h3>قواعد بيانات وأدلة تشغيل</h3>
+          <p>تصميم مخططات ER باستخدام ERDPlus وتنظيم أدلة عمل ومستندات واضحة وسهلة القراءة.</p>
+          <span class="work-tag">ERDPlus • Docs</span>
+        </div>
+      </div>
+    </section>
 
-        <p>
-            <a href="https://developer.mozilla.org" target="_blank">توثيق MDN للويب</a>
-        </p>
+    <!-- القسم الرابع: عني -->
+    <section id="about" class="section-block">
+      <h2>عني</h2>
+      <p>
+        طالب جامعي شغوف بالبرمجة وبناء الأدوات التفاعلية، أركز على الكتابة النظيفة، حل المشكلات، وفهم كيفية عمل الأنظمة من الداخل.
+      </p>
+    </section>
 
+    <!-- القسم الخامس: أدوات وتجارب سريعة -->
+    <section id="playground" class="section-block">
+      <h2>أدوات وتجارب سريعة</h2>
+      <p>
+        مرجع وتجارب عملية: <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">توثيق MDN للويب</a>
+      </p>
+      <div class="tools-row">
         <button type="button" id="clickBtn">جرب العداد التفاعلي</button>
         <button type="button" id="resetBtn">تصفير العداد</button>
-        <p id="statusMessage"></p>
-
+      </div>
+      <p id="statusMessage"></p>
+      <div class="tools-row">
         <button type="button" id="themeBtn">تبديل الوضع (فاتح / داكن)</button>
         <button type="button" id="tipBtn">نصيحة برمجية عشوائية</button>
-        <p id="tipDisplay"></p>
-    </main>
+      </div>
+      <p id="tipMessage"></p>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- القسم السادس: التواصل -->
+    <section id="contact" class="section-block contact-section">
+      <h2>تواصل معي</h2>
+      <p>عندك فكرة صفحة أو أداة ويب وعايز تبدأ فيها؟ ابعت لي رسالة مباشرة على واتساب.</p>
+      <a
+        href="https://wa.me/201064335342?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn"
+      >تواصل معي لطلب خدمة</a>
+      <p id="contactInfo"></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-text">إياد — صفحات تعريفية وأدوات ويب تفاعلية</p>
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="العودة إلى الأعلى">
+      العودة للأعلى ↑
+    </button>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

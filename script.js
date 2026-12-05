@@ -1,61 +1,88 @@
-const contactBtn = document.getElementById("contactBtn");
-const contactInfo = document.getElementById("contactInfo");
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. العداد التفاعلي
+  let count = 0;
+  const clickBtn = document.getElementById("clickBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const statusMessage = document.getElementById("statusMessage");
 
-const clickBtn = document.getElementById("clickBtn");
-const statusMessage = document.getElementById("statusMessage");
+  function updateCounterText() {
+    if (!statusMessage) return;
+    statusMessage.textContent = `عدد الضغطات الحالي: ${count}`;
+  }
 
-let clicks = 0;
+  if (clickBtn) {
+    clickBtn.addEventListener("click", () => {
+      count += 1;
+      updateCounterText();
+    });
+  }
 
-contactBtn.addEventListener("click", function () {
-    if (contactInfo.textContent === "") {
-        contactInfo.textContent = "تواصل مع إياد على GitHub أو LinkedIn!";
-    } else {
-        contactInfo.textContent = "";
-    }
-});
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      updateCounterText();
+    });
+  }
 
-clickBtn.addEventListener("click", function () {
-    clicks++;
-    statusMessage.textContent = "تم الضغط على الزر " + clicks + " مرة!";
-});
-const resetBtn = document.getElementById("resetBtn");
-const themeBtn = document.getElementById("themeBtn");
+  updateCounterText();
 
-resetBtn.addEventListener("click", function () {
-    clicks = 0;
-    statusMessage.textContent = "تم تصفير العداد!";
-});
+  // 2. تبديل الوضع (فاتح / داكن) مع حفظ الاختيار
+  const themeBtn = document.getElementById("themeBtn");
+  const savedTheme = localStorage.getItem("portfolioTheme");
 
-themeBtn.addEventListener("click", function () {
-    document.body.classList.toggle("light-mode");
-});
-const tipBtn = document.getElementById("tipBtn");
-const tipDisplay = document.getElementById("tipDisplay");
+  if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+  }
 
-const codingTips = [
-    "اكتب كود نظيف وواضح، لأنك هترجع تقرأه بعد شهور.",
-    "قسّم المشكلة الكبيرة لخطوات صغيرة، وحل كل خطوة لوحدها.",
-    "الـ Console في المتصفح (F12) هو أفضل صديق ليك لاكتشاف الأخطاء.",
-    "الممارسة اليومية 30 دقيقة أفضل بكتير من 5 ساعات مرة واحدة في الأسبوع.",
-    "لا تخاف من رسائل الخطأ؛ اقرأها بهدوء لأنها بتقول لك المشكلة فين بالظبط."
-];
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      const isLight = document.body.classList.contains("light-mode");
+      localStorage.setItem("portfolioTheme", isLight ? "light" : "dark");
+    });
+  }
 
-tipBtn.addEventListener("click", function () {
-    const randomIndex = Math.floor(Math.random() * codingTips.length);
-    tipDisplay.textContent = codingTips[randomIndex];
-});
-contactBtn.addEventListener("click", function () {
-    if (contactInfo.innerHTML === "") {
-        // استبدل 201064335342 برقمك مع كود الدولة بدون أصفار في البداية أو علامة + (مثال لمصر: 201064335342)
-        // واستبدل pov_eyad_1باسم حسابك على إنستجرام
-        const whatsappUrl = "https://wa.me/201XXXXXXXXX?text=" + encodeURIComponent("أهلاً إياد، شفت صفحتك وحابب أستفسر عن خدمة بناء صفحة أو أداة ويب.");
-        const instagramUrl = "https://www.instagram.com/your_instagram/";
+  // 3. نصيحة برمجية عشوائية (بدون تكرار متتالي)
+  const tips = [
+    "قسّم الصفحة الكبيرة لأقسام واضحة واختبرها دايماً على شاشة الموبايل قبل النشر.",
+    "الأسماء الواضحة للمتغيرات والكلاسات بتوفر عليك وقت كبير لما ترجع تعدّل الكود بعد أسبوع.",
+    "راجع الكود خطوة بخطوة وافهم دور كل سطر بدل ما تنسخه وتلصقه وخلاص.",
+    "استخدم Console في المتصفح (F12) أول ما تلاحظ زر أو تفاعل مش شغال زي المتوقع.",
+    "احتفظ بنسخة نظيفة ومنظمة من ملفاتك وارفَع التعديلات على GitHub أول بأول."
+  ];
 
-        contactInfo.innerHTML =
-            'تواصل معي مباشرة عبر: ' +
-            '<a href="' + whatsappUrl + '" target="_blank">واتساب</a> | ' +
-            '<a href="' + instagramUrl + '" target="_blank">إنستجرام</a>';
-    } else {
-        contactInfo.innerHTML = "";
-    }
+  let lastTipIndex = -1;
+  const tipBtn = document.getElementById("tipBtn");
+  const tipMessage = document.getElementById("tipMessage");
+
+  if (tipBtn && tipMessage) {
+    tipBtn.addEventListener("click", () => {
+      let randomIndex = Math.floor(Math.random() * tips.length);
+      if (tips.length > 1 && randomIndex === lastTipIndex) {
+        randomIndex = (randomIndex + 1) % tips.length;
+      }
+      lastTipIndex = randomIndex;
+      tipMessage.textContent = tips[randomIndex];
+    });
+  }
+
+// 4. معلومة تواصل سريعة أسفل زر الواتساب
+  const contactInfo = document.getElementById("contactInfo");
+  if (contactInfo) {
+    contactInfo.textContent = "التواصل المباشر عبر واتساب: 201064335342";
+  }
+
+  // 5. زر العودة للأعلى
+  const backToTopBtn = document.getElementById("backToTopBtn");
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    });
+  }
 });
